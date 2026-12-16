@@ -26,6 +26,9 @@ namespace PointOfSales.Views.Auth
             this.lblBrandTitle = new System.Windows.Forms.Label();
             this.lblBrandBadge = new System.Windows.Forms.Label();
             this.panelForm = new System.Windows.Forms.Panel();
+            this.flpRegisterLink = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblNoAccount = new System.Windows.Forms.Label();
+            this.lnkRegister = new System.Windows.Forms.LinkLabel();
             this.panelDemoInfo = new System.Windows.Forms.Panel();
             this.lblDemoAccount = new System.Windows.Forms.Label();
             this.lblDemoTitle = new System.Windows.Forms.Label();
@@ -43,6 +46,7 @@ namespace PointOfSales.Views.Auth
             this.btnClose = new System.Windows.Forms.Button();
             this.panelBrand.SuspendLayout();
             this.panelForm.SuspendLayout();
+            this.flpRegisterLink.SuspendLayout();
             this.panelDemoInfo.SuspendLayout();
             this.panelPassBox.SuspendLayout();
             this.panelUserBox.SuspendLayout();
@@ -62,7 +66,7 @@ namespace PointOfSales.Views.Auth
             this.panelBrand.Location = new System.Drawing.Point(0, 0);
             this.panelBrand.Name = "panelBrand";
             this.panelBrand.Padding = new System.Windows.Forms.Padding(32);
-            this.panelBrand.Size = new System.Drawing.Size(380, 520);
+            this.panelBrand.Size = new System.Drawing.Size(380, 544);
             this.panelBrand.TabIndex = 0;
             this.panelBrand.MouseDown += new System.Windows.Forms.MouseEventHandler(this.DragArea_MouseDown);
             this.panelBrand.MouseMove += new System.Windows.Forms.MouseEventHandler(this.DragArea_MouseMove);
@@ -73,7 +77,7 @@ namespace PointOfSales.Views.Auth
             this.lblVersion.AutoSize = true;
             this.lblVersion.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(191)))), ((int)(((byte)(219)))), ((int)(((byte)(254)))));
-            this.lblVersion.Location = new System.Drawing.Point(34, 468);
+            this.lblVersion.Location = new System.Drawing.Point(34, 492);
             this.lblVersion.Name = "lblVersion";
             this.lblVersion.Size = new System.Drawing.Size(217, 23);
             this.lblVersion.TabIndex = 6;
@@ -150,6 +154,7 @@ namespace PointOfSales.Views.Auth
             // panelForm
             // 
             this.panelForm.BackColor = System.Drawing.Color.White;
+            this.panelForm.Controls.Add(this.flpRegisterLink);
             this.panelForm.Controls.Add(this.panelDemoInfo);
             this.panelForm.Controls.Add(this.btnLogin);
             this.panelForm.Controls.Add(this.lblError);
@@ -164,21 +169,57 @@ namespace PointOfSales.Views.Auth
             this.panelForm.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelForm.Location = new System.Drawing.Point(380, 0);
             this.panelForm.Name = "panelForm";
-            this.panelForm.Size = new System.Drawing.Size(500, 520);
+            this.panelForm.Size = new System.Drawing.Size(500, 544);
             this.panelForm.TabIndex = 1;
             this.panelForm.MouseDown += new System.Windows.Forms.MouseEventHandler(this.DragArea_MouseDown);
             this.panelForm.MouseMove += new System.Windows.Forms.MouseEventHandler(this.DragArea_MouseMove);
             this.panelForm.MouseUp += new System.Windows.Forms.MouseEventHandler(this.DragArea_MouseUp);
+            // 
+            // flpRegisterLink
+            // 
+            this.flpRegisterLink.AutoSize = true;
+            this.flpRegisterLink.Controls.Add(this.lblNoAccount);
+            this.flpRegisterLink.Controls.Add(this.lnkRegister);
+            this.flpRegisterLink.Location = new System.Drawing.Point(56, 408);
+            this.flpRegisterLink.Name = "flpRegisterLink";
+            this.flpRegisterLink.Size = new System.Drawing.Size(260, 26);
+            this.flpRegisterLink.TabIndex = 10;
+            // 
+            // lblNoAccount
+            // 
+            this.lblNoAccount.AutoSize = true;
+            this.lblNoAccount.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNoAccount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.lblNoAccount.Location = new System.Drawing.Point(0, 0);
+            this.lblNoAccount.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoAccount.Name = "lblNoAccount";
+            this.lblNoAccount.Size = new System.Drawing.Size(145, 25);
+            this.lblNoAccount.TabIndex = 0;
+            this.lblNoAccount.Text = "Belum punya akun?";
+            // 
+            // lnkRegister
+            // 
+            this.lnkRegister.AutoSize = true;
+            this.lnkRegister.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.lnkRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.lnkRegister.Location = new System.Drawing.Point(149, 0);
+            this.lnkRegister.Margin = new System.Windows.Forms.Padding(4, 0, 0, 0);
+            this.lnkRegister.Name = "lnkRegister";
+            this.lnkRegister.Size = new System.Drawing.Size(108, 25);
+            this.lnkRegister.TabIndex = 1;
+            this.lnkRegister.TabStop = true;
+            this.lnkRegister.Text = "Daftar di sini";
+            this.lnkRegister.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkRegister_LinkClicked);
             // 
             // panelDemoInfo
             // 
             this.panelDemoInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
             this.panelDemoInfo.Controls.Add(this.lblDemoAccount);
             this.panelDemoInfo.Controls.Add(this.lblDemoTitle);
-            this.panelDemoInfo.Location = new System.Drawing.Point(56, 422);
+            this.panelDemoInfo.Location = new System.Drawing.Point(56, 448);
             this.panelDemoInfo.Name = "panelDemoInfo";
             this.panelDemoInfo.Size = new System.Drawing.Size(388, 62);
-            this.panelDemoInfo.TabIndex = 10;
+            this.panelDemoInfo.TabIndex = 11;
             // 
             // lblDemoAccount
             // 
@@ -349,7 +390,7 @@ namespace PointOfSales.Views.Auth
             this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(880, 520);
+            this.ClientSize = new System.Drawing.Size(880, 544);
             this.Controls.Add(this.panelForm);
             this.Controls.Add(this.panelBrand);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -361,6 +402,8 @@ namespace PointOfSales.Views.Auth
             this.panelBrand.PerformLayout();
             this.panelForm.ResumeLayout(false);
             this.panelForm.PerformLayout();
+            this.flpRegisterLink.ResumeLayout(false);
+            this.flpRegisterLink.PerformLayout();
             this.panelDemoInfo.ResumeLayout(false);
             this.panelDemoInfo.PerformLayout();
             this.panelPassBox.ResumeLayout(false);
@@ -394,6 +437,9 @@ namespace PointOfSales.Views.Auth
         private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.FlowLayoutPanel flpRegisterLink;
+        private System.Windows.Forms.Label lblNoAccount;
+        private System.Windows.Forms.LinkLabel lnkRegister;
         private System.Windows.Forms.Panel panelDemoInfo;
         private System.Windows.Forms.Label lblDemoTitle;
         private System.Windows.Forms.Label lblDemoAccount;

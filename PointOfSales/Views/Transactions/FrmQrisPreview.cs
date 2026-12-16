@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using PointOfSales.UI;
 
@@ -8,10 +7,18 @@ namespace PointOfSales.Views.Transactions
 {
     public partial class FrmQrisPreview : Form
     {
-        public FrmQrisPreview()
+        private readonly decimal _amount;
+
+        public FrmQrisPreview() : this(0)
+        {
+        }
+
+        public FrmQrisPreview(decimal amount)
         {
             InitializeComponent();
             ApplyTheme();
+            _amount = amount;
+            lblAmountValue.Text = Theme.FormatRupiah(amount);
         }
 
         private void ApplyTheme()
@@ -28,7 +35,7 @@ namespace PointOfSales.Views.Transactions
             lblAmountLabel.ForeColor = Theme.TextSecondary;
             lblAmountValue.ForeColor = Theme.PrimaryDark;
             lblNote.ForeColor = Theme.TextMuted;
-            picQris.BackColor = Theme.Background;
+            picQris.BackColor = Color.White;
 
             Theme.StylePrimaryButton(btnConfirmPaid);
             Theme.StyleSecondaryButton(btnClose);
@@ -53,36 +60,63 @@ namespace PointOfSales.Views.Transactions
         {
             if (picQris.Image != null) return;
 
-            using (Pen pen = new Pen(Theme.TextMuted, 1))
+            int size = Math.Min(picQris.Width, picQris.Height) - 16;
+            if (size < 84) return;
+
+            int startX = (picQris.Width - size) / 2;
+            int startY = (picQris.Height - size) / 2;
+            const int cells = 21;
+            int cellSize = size / cells;
+            int qrSize = cellSize * cells;
+            startX = (picQris.Width - qrSize) / 2;
+            startY = (picQris.Height - qrSize) / 2;
+
+            e.Graphics.FillRectangle(Brushes.White, startX - 4, startY - 4, qrSize + 8, qrSize + 8);
+            using (Pen borderPen = new Pen(Theme.Border, 1))
             {
-                pen.DashStyle = DashStyle.Dash;
-                e.Graphics.DrawRectangle(pen, 0, 0, picQris.Width - 1, picQris.Height - 1);
+                e.Graphics.DrawRectangle(borderPen, startX - 4, startY - 4, qrSize + 7, qrSize + 7);
             }
 
-            using (StringFormat sf = new StringFormat
+            int seed = (int)(_amount % 100000) + 1337;
+            for (int r = 0; r < cells; r++)
             {
-                Alignment = StringAlignment.Center,
-                LineAlignment = StringAlignment.Center
-            })
-            using (SolidBrush brush = new SolidBrush(Theme.TextMuted))
-            {
-                e.Graphics.DrawString(
-                    "QRIS Statis Toko\n(Preview Gambar QR)",
-                    this.Font,
-                    brush,
-                    picQris.ClientRectangle,
-                    sf);
+                for (int c = 0; c < cells; c++)
+                {
+                    bool isFinder =
+                        (r < 7 && c < 7) ||
+                        (r < 7 && c >= cells - 7) ||
+                        (r >= cells - 7 && c < 7);
+
+                    bool fill;
+                    if (isFinder)
+                    {
+                        int lr = r < 7 ? r : r - (cells - 7);
+                        int lc = c < 7 ? c : c - (cells - 7);
+                        fill = lr == 0 || lr == 6 || lc == 0 || lc == 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+                    }
+                    else
+                    {
+                        fill = ((r * 31 + c * 17 + seed) % 7) < 3;
+                    }
+
+                    if (fill)
+                    {
+                        e.Graphics.FillRectangle(Brushes.Black, startX + c * cellSize, startY + r * cellSize, cellSize, cellSize);
+                    }
+                }
             }
         }
 
         private void btnConfirmPaid_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika konfirmasi bahwa pembayaran QRIS sudah diterima
+            this.DialogResult = DialogResult.OK;
+            this.Close();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika tutup popup QRIS
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

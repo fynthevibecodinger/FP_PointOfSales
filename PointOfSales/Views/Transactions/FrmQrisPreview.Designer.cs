@@ -22,13 +22,13 @@ namespace PointOfSales.Views.Transactions
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.panelBody = new System.Windows.Forms.Panel();
             this.panelCard = new System.Windows.Forms.Panel();
-            this.lblNote = new System.Windows.Forms.Label();
             this.panelQrContainer = new System.Windows.Forms.Panel();
             this.picQris = new System.Windows.Forms.PictureBox();
+            this.lblNote = new System.Windows.Forms.Label();
             this.panelAmountBox = new System.Windows.Forms.Panel();
             this.tlpAmount = new System.Windows.Forms.TableLayoutPanel();
-            this.lblAmountValue = new System.Windows.Forms.Label();
             this.lblAmountLabel = new System.Windows.Forms.Label();
+            this.lblAmountValue = new System.Windows.Forms.Label();
             this.lblStoreName = new System.Windows.Forms.Label();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.flpFooter = new System.Windows.Forms.FlowLayoutPanel();
@@ -57,6 +57,17 @@ namespace PointOfSales.Views.Transactions
             this.panelHeader.TabIndex = 0;
             this.panelHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.panelHeader_Paint);
             // 
+            // lblHeaderSub
+            // 
+            this.lblHeaderSub.AutoEllipsis = true;
+            this.lblHeaderSub.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblHeaderSub.Location = new System.Drawing.Point(20, 47);
+            this.lblHeaderSub.Name = "lblHeaderSub";
+            this.lblHeaderSub.Size = new System.Drawing.Size(440, 5);
+            this.lblHeaderSub.TabIndex = 1;
+            this.lblHeaderSub.Text = "Minta pelanggan memindai kode QR di bawah sebelum konfirmasi.";
+            // 
             // lblHeaderTitle
             // 
             this.lblHeaderTitle.AutoSize = true;
@@ -64,20 +75,9 @@ namespace PointOfSales.Views.Transactions
             this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 12.5F, System.Drawing.FontStyle.Bold);
             this.lblHeaderTitle.Location = new System.Drawing.Point(20, 12);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(218, 23);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(287, 35);
             this.lblHeaderTitle.TabIndex = 0;
             this.lblHeaderTitle.Text = "Pembayaran QRIS Statis";
-            // 
-            // lblHeaderSub
-            // 
-            this.lblHeaderSub.AutoEllipsis = true;
-            this.lblHeaderSub.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-            this.lblHeaderSub.Location = new System.Drawing.Point(20, 35);
-            this.lblHeaderSub.Name = "lblHeaderSub";
-            this.lblHeaderSub.Size = new System.Drawing.Size(440, 17);
-            this.lblHeaderSub.TabIndex = 1;
-            this.lblHeaderSub.Text = "Minta pelanggan memindai kode QR di bawah sebelum konfirmasi.";
             // 
             // panelBody
             // 
@@ -103,16 +103,37 @@ namespace PointOfSales.Views.Transactions
             this.panelCard.TabIndex = 0;
             this.panelCard.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
             // 
-            // lblStoreName
+            // panelQrContainer
             // 
-            this.lblStoreName.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblStoreName.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblStoreName.Location = new System.Drawing.Point(16, 16);
-            this.lblStoreName.Name = "lblStoreName";
-            this.lblStoreName.Size = new System.Drawing.Size(408, 28);
-            this.lblStoreName.TabIndex = 0;
-            this.lblStoreName.Text = "KASIRKU MINIMARKET";
-            this.lblStoreName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.panelQrContainer.Controls.Add(this.picQris);
+            this.panelQrContainer.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelQrContainer.Location = new System.Drawing.Point(16, 90);
+            this.panelQrContainer.Name = "panelQrContainer";
+            this.panelQrContainer.Padding = new System.Windows.Forms.Padding(74, 14, 74, 14);
+            this.panelQrContainer.Size = new System.Drawing.Size(408, 246);
+            this.panelQrContainer.TabIndex = 2;
+            // 
+            // picQris
+            // 
+            this.picQris.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.picQris.Location = new System.Drawing.Point(74, 14);
+            this.picQris.Name = "picQris";
+            this.picQris.Size = new System.Drawing.Size(260, 218);
+            this.picQris.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picQris.TabIndex = 0;
+            this.picQris.TabStop = false;
+            this.picQris.Paint += new System.Windows.Forms.PaintEventHandler(this.picQris_Paint);
+            // 
+            // lblNote
+            // 
+            this.lblNote.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            this.lblNote.Location = new System.Drawing.Point(16, 336);
+            this.lblNote.Name = "lblNote";
+            this.lblNote.Size = new System.Drawing.Size(408, 36);
+            this.lblNote.TabIndex = 3;
+            this.lblNote.Text = "*Pastikan pembayaran pelanggan sudah masuk sebelum menekan konfirmasi.";
+            this.lblNote.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panelAmountBox
             // 
@@ -163,37 +184,16 @@ namespace PointOfSales.Views.Transactions
             this.lblAmountValue.Text = "Rp 0";
             this.lblAmountValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // panelQrContainer
+            // lblStoreName
             // 
-            this.panelQrContainer.Controls.Add(this.picQris);
-            this.panelQrContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelQrContainer.Location = new System.Drawing.Point(16, 90);
-            this.panelQrContainer.Name = "panelQrContainer";
-            this.panelQrContainer.Padding = new System.Windows.Forms.Padding(74, 14, 74, 14);
-            this.panelQrContainer.Size = new System.Drawing.Size(408, 246);
-            this.panelQrContainer.TabIndex = 2;
-            // 
-            // picQris
-            // 
-            this.picQris.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.picQris.Location = new System.Drawing.Point(74, 14);
-            this.picQris.Name = "picQris";
-            this.picQris.Size = new System.Drawing.Size(260, 218);
-            this.picQris.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picQris.TabIndex = 0;
-            this.picQris.TabStop = false;
-            this.picQris.Paint += new System.Windows.Forms.PaintEventHandler(this.picQris_Paint);
-            // 
-            // lblNote
-            // 
-            this.lblNote.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.lblNote.Location = new System.Drawing.Point(16, 336);
-            this.lblNote.Name = "lblNote";
-            this.lblNote.Size = new System.Drawing.Size(408, 36);
-            this.lblNote.TabIndex = 3;
-            this.lblNote.Text = "*Pastikan pembayaran pelanggan sudah masuk sebelum menekan konfirmasi.";
-            this.lblNote.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblStoreName.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblStoreName.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblStoreName.Location = new System.Drawing.Point(16, 16);
+            this.lblStoreName.Name = "lblStoreName";
+            this.lblStoreName.Size = new System.Drawing.Size(408, 28);
+            this.lblStoreName.TabIndex = 0;
+            this.lblStoreName.Text = "KASIRKU MINIMARKET";
+            this.lblStoreName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panelFooter
             // 
@@ -219,6 +219,7 @@ namespace PointOfSales.Views.Transactions
             // 
             // btnClose
             // 
+            this.btnClose.Location = new System.Drawing.Point(344, 0);
             this.btnClose.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(96, 36);
@@ -228,6 +229,7 @@ namespace PointOfSales.Views.Transactions
             // 
             // btnConfirmPaid
             // 
+            this.btnConfirmPaid.Location = new System.Drawing.Point(156, 0);
             this.btnConfirmPaid.Margin = new System.Windows.Forms.Padding(0);
             this.btnConfirmPaid.Name = "btnConfirmPaid";
             this.btnConfirmPaid.Size = new System.Drawing.Size(180, 36);
@@ -237,7 +239,7 @@ namespace PointOfSales.Views.Transactions
             // 
             // FrmQrisPreview
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(480, 540);
             this.Controls.Add(this.panelBody);

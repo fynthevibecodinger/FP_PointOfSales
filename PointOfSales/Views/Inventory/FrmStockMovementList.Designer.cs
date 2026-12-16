@@ -79,6 +79,17 @@ namespace PointOfSales.Views.Inventory
             this.panelHeader.TabIndex = 0;
             this.panelHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.Header_Paint);
             // 
+            // lblHeaderSub
+            // 
+            this.lblHeaderSub.AutoEllipsis = true;
+            this.lblHeaderSub.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblHeaderSub.Location = new System.Drawing.Point(20, 48);
+            this.lblHeaderSub.Name = "lblHeaderSub";
+            this.lblHeaderSub.Size = new System.Drawing.Size(1040, 8);
+            this.lblHeaderSub.TabIndex = 1;
+            this.lblHeaderSub.Text = "Pantau riwayat barang masuk, keluar dari kasir, dan penyesuaian stok (koreksi).";
+            // 
             // lblHeaderTitle
             // 
             this.lblHeaderTitle.AutoSize = true;
@@ -86,20 +97,9 @@ namespace PointOfSales.Views.Inventory
             this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 13F, System.Drawing.FontStyle.Bold);
             this.lblHeaderTitle.Location = new System.Drawing.Point(20, 12);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(316, 24);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(426, 36);
             this.lblHeaderTitle.TabIndex = 0;
             this.lblHeaderTitle.Text = "Kartu Stok & Riwayat Mutasi Produk";
-            // 
-            // lblHeaderSub
-            // 
-            this.lblHeaderSub.AutoEllipsis = true;
-            this.lblHeaderSub.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-            this.lblHeaderSub.Location = new System.Drawing.Point(20, 36);
-            this.lblHeaderSub.Name = "lblHeaderSub";
-            this.lblHeaderSub.Size = new System.Drawing.Size(1040, 20);
-            this.lblHeaderSub.TabIndex = 1;
-            this.lblHeaderSub.Text = "Pantau riwayat barang masuk, keluar dari kasir, dan penyesuaian stok (koreksi).";
             // 
             // panelBody
             // 
@@ -115,222 +115,14 @@ namespace PointOfSales.Views.Inventory
             this.panelBody.Size = new System.Drawing.Size(1080, 514);
             this.panelBody.TabIndex = 1;
             // 
-            // panelFilter
-            // 
-            this.panelFilter.AutoSize = true;
-            this.panelFilter.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.panelFilter.Controls.Add(this.flpFilter);
-            this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelFilter.Location = new System.Drawing.Point(20, 16);
-            this.panelFilter.Name = "panelFilter";
-            this.panelFilter.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            this.panelFilter.Size = new System.Drawing.Size(1040, 54);
-            this.panelFilter.TabIndex = 0;
-            this.panelFilter.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
-            // 
-            // flpFilter
-            // 
-            this.flpFilter.AutoSize = true;
-            this.flpFilter.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.flpFilter.Controls.Add(this.lblProduct);
-            this.flpFilter.Controls.Add(this.cmbProduct);
-            this.flpFilter.Controls.Add(this.lblType);
-            this.flpFilter.Controls.Add(this.cmbType);
-            this.flpFilter.Controls.Add(this.lblPeriod);
-            this.flpFilter.Controls.Add(this.dtpFrom);
-            this.flpFilter.Controls.Add(this.lblTo);
-            this.flpFilter.Controls.Add(this.dtpTo);
-            this.flpFilter.Controls.Add(this.btnShow);
-            this.flpFilter.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpFilter.Location = new System.Drawing.Point(12, 10);
-            this.flpFilter.Name = "flpFilter";
-            this.flpFilter.Size = new System.Drawing.Size(1016, 34);
-            this.flpFilter.TabIndex = 0;
-            // 
-            // lblProduct
-            // 
-            this.lblProduct.AutoSize = true;
-            this.lblProduct.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
-            this.lblProduct.Name = "lblProduct";
-            this.lblProduct.Size = new System.Drawing.Size(56, 20);
-            this.lblProduct.TabIndex = 0;
-            this.lblProduct.Text = "Produk:";
-            // 
-            // cmbProduct
-            // 
-            this.cmbProduct.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbProduct.FormattingEnabled = true;
-            this.cmbProduct.Margin = new System.Windows.Forms.Padding(0, 3, 14, 4);
-            this.cmbProduct.Name = "cmbProduct";
-            this.cmbProduct.Size = new System.Drawing.Size(220, 28);
-            this.cmbProduct.TabIndex = 1;
-            this.cmbProduct.SelectedIndexChanged += new System.EventHandler(this.cmbProduct_SelectedIndexChanged);
-            // 
-            // lblType
-            // 
-            this.lblType.AutoSize = true;
-            this.lblType.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
-            this.lblType.Name = "lblType";
-            this.lblType.Size = new System.Drawing.Size(44, 20);
-            this.lblType.TabIndex = 2;
-            this.lblType.Text = "Jenis:";
-            // 
-            // cmbType
-            // 
-            this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbType.FormattingEnabled = true;
-            this.cmbType.Items.AddRange(new object[] {
-            "Semua",
-            "Masuk",
-            "Keluar",
-            "Koreksi"});
-            this.cmbType.Margin = new System.Windows.Forms.Padding(0, 3, 14, 4);
-            this.cmbType.Name = "cmbType";
-            this.cmbType.SelectedIndex = 0;
-            this.cmbType.Size = new System.Drawing.Size(114, 28);
-            this.cmbType.TabIndex = 3;
-            this.cmbType.SelectedIndexChanged += new System.EventHandler(this.cmbType_SelectedIndexChanged);
-            // 
-            // lblPeriod
-            // 
-            this.lblPeriod.AutoSize = true;
-            this.lblPeriod.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
-            this.lblPeriod.Name = "lblPeriod";
-            this.lblPeriod.Size = new System.Drawing.Size(60, 20);
-            this.lblPeriod.TabIndex = 4;
-            this.lblPeriod.Text = "Periode:";
-            // 
-            // dtpFrom
-            // 
-            this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFrom.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
-            this.dtpFrom.Name = "dtpFrom";
-            this.dtpFrom.Size = new System.Drawing.Size(124, 26);
-            this.dtpFrom.TabIndex = 5;
-            // 
-            // lblTo
-            // 
-            this.lblTo.AutoSize = true;
-            this.lblTo.Margin = new System.Windows.Forms.Padding(0, 7, 8, 4);
-            this.lblTo.Name = "lblTo";
-            this.lblTo.Size = new System.Drawing.Size(30, 20);
-            this.lblTo.TabIndex = 6;
-            this.lblTo.Text = "s/d";
-            // 
-            // dtpTo
-            // 
-            this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpTo.Margin = new System.Windows.Forms.Padding(0, 4, 14, 4);
-            this.dtpTo.Name = "dtpTo";
-            this.dtpTo.Size = new System.Drawing.Size(124, 26);
-            this.dtpTo.TabIndex = 7;
-            // 
-            // btnShow
-            // 
-            this.btnShow.Margin = new System.Windows.Forms.Padding(0);
-            this.btnShow.Name = "btnShow";
-            this.btnShow.Size = new System.Drawing.Size(110, 34);
-            this.btnShow.TabIndex = 8;
-            this.btnShow.Text = "Tampilkan";
-            this.btnShow.Click += new System.EventHandler(this.btnShow_Click);
-            // 
-            // panelSpacer1
-            // 
-            this.panelSpacer1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelSpacer1.Location = new System.Drawing.Point(20, 70);
-            this.panelSpacer1.Name = "panelSpacer1";
-            this.panelSpacer1.Size = new System.Drawing.Size(1040, 10);
-            this.panelSpacer1.TabIndex = 1;
-            // 
-            // panelToolbar
-            // 
-            this.panelToolbar.AutoSize = true;
-            this.panelToolbar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.panelToolbar.Controls.Add(this.tlpToolbar);
-            this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelToolbar.Location = new System.Drawing.Point(20, 80);
-            this.panelToolbar.Name = "panelToolbar";
-            this.panelToolbar.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            this.panelToolbar.Size = new System.Drawing.Size(1040, 56);
-            this.panelToolbar.TabIndex = 2;
-            this.panelToolbar.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
-            // 
-            // tlpToolbar
-            // 
-            this.tlpToolbar.AutoSize = true;
-            this.tlpToolbar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.tlpToolbar.ColumnCount = 2;
-            this.tlpToolbar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-            this.tlpToolbar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpToolbar.Controls.Add(this.flpActions, 0, 0);
-            this.tlpToolbar.Controls.Add(this.lblNote, 1, 0);
-            this.tlpToolbar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpToolbar.Location = new System.Drawing.Point(12, 10);
-            this.tlpToolbar.Name = "tlpToolbar";
-            this.tlpToolbar.RowCount = 1;
-            this.tlpToolbar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-            this.tlpToolbar.Size = new System.Drawing.Size(1016, 36);
-            this.tlpToolbar.TabIndex = 0;
-            // 
-            // flpActions
-            // 
-            this.flpActions.AutoSize = true;
-            this.flpActions.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.flpActions.Controls.Add(this.btnRecordMovement);
-            this.flpActions.Controls.Add(this.btnRefresh);
-            this.flpActions.Location = new System.Drawing.Point(0, 0);
-            this.flpActions.Margin = new System.Windows.Forms.Padding(0);
-            this.flpActions.Name = "flpActions";
-            this.flpActions.Size = new System.Drawing.Size(316, 36);
-            this.flpActions.TabIndex = 0;
-            // 
-            // btnRecordMovement
-            // 
-            this.btnRecordMovement.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.btnRecordMovement.Name = "btnRecordMovement";
-            this.btnRecordMovement.Size = new System.Drawing.Size(208, 36);
-            this.btnRecordMovement.TabIndex = 0;
-            this.btnRecordMovement.Text = "+ Catat Masuk / Koreksi";
-            this.btnRecordMovement.Click += new System.EventHandler(this.btnRecordMovement_Click);
-            // 
-            // btnRefresh
-            // 
-            this.btnRefresh.Margin = new System.Windows.Forms.Padding(0);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(100, 36);
-            this.btnRefresh.TabIndex = 1;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
-            // 
-            // lblNote
-            // 
-            this.lblNote.AutoEllipsis = true;
-            this.lblNote.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblNote.Location = new System.Drawing.Point(328, 0);
-            this.lblNote.Margin = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.lblNote.Name = "lblNote";
-            this.lblNote.Size = new System.Drawing.Size(688, 36);
-            this.lblNote.TabIndex = 1;
-            this.lblNote.Text = "*Mutasi Keluar tercipta otomatis dari transaksi penjualan";
-            this.lblNote.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // panelSpacer2
-            // 
-            this.panelSpacer2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelSpacer2.Location = new System.Drawing.Point(20, 136);
-            this.panelSpacer2.Name = "panelSpacer2";
-            this.panelSpacer2.Size = new System.Drawing.Size(1040, 12);
-            this.panelSpacer2.TabIndex = 3;
-            // 
             // panelGridCard
             // 
             this.panelGridCard.Controls.Add(this.dgvMovements);
             this.panelGridCard.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelGridCard.Location = new System.Drawing.Point(20, 148);
+            this.panelGridCard.Location = new System.Drawing.Point(20, 153);
             this.panelGridCard.Name = "panelGridCard";
             this.panelGridCard.Padding = new System.Windows.Forms.Padding(12);
-            this.panelGridCard.Size = new System.Drawing.Size(1040, 350);
+            this.panelGridCard.Size = new System.Drawing.Size(1040, 345);
             this.panelGridCard.TabIndex = 4;
             this.panelGridCard.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
             // 
@@ -350,64 +142,298 @@ namespace PointOfSales.Views.Inventory
             this.dgvMovements.Location = new System.Drawing.Point(12, 12);
             this.dgvMovements.Name = "dgvMovements";
             this.dgvMovements.ReadOnly = true;
-            this.dgvMovements.Size = new System.Drawing.Size(1016, 326);
+            this.dgvMovements.RowHeadersWidth = 62;
+            this.dgvMovements.Size = new System.Drawing.Size(1016, 321);
             this.dgvMovements.TabIndex = 0;
             // 
             // colDate
             // 
-            this.colDate.FillWeight = 100F;
             this.colDate.HeaderText = "Tanggal";
+            this.colDate.MinimumWidth = 8;
             this.colDate.Name = "colDate";
             this.colDate.ReadOnly = true;
+            this.colDate.Width = 150;
             // 
             // colType
             // 
             this.colType.FillWeight = 65F;
             this.colType.HeaderText = "Jenis";
+            this.colType.MinimumWidth = 8;
             this.colType.Name = "colType";
             this.colType.ReadOnly = true;
+            this.colType.Width = 150;
             // 
             // colQty
             // 
             this.colQty.FillWeight = 50F;
             this.colQty.HeaderText = "Qty";
+            this.colQty.MinimumWidth = 8;
             this.colQty.Name = "colQty";
             this.colQty.ReadOnly = true;
+            this.colQty.Width = 150;
             // 
             // colBuyPrice
             // 
             this.colBuyPrice.FillWeight = 70F;
             this.colBuyPrice.HeaderText = "H. Beli";
+            this.colBuyPrice.MinimumWidth = 8;
             this.colBuyPrice.Name = "colBuyPrice";
             this.colBuyPrice.ReadOnly = true;
+            this.colBuyPrice.Width = 150;
             // 
             // colStockAfter
             // 
             this.colStockAfter.FillWeight = 85F;
             this.colStockAfter.HeaderText = "Stok Sesudah";
+            this.colStockAfter.MinimumWidth = 8;
             this.colStockAfter.Name = "colStockAfter";
             this.colStockAfter.ReadOnly = true;
+            this.colStockAfter.Width = 150;
             // 
             // colRefInvoice
             // 
             this.colRefInvoice.FillWeight = 90F;
             this.colRefInvoice.HeaderText = "Ref. Invoice";
+            this.colRefInvoice.MinimumWidth = 8;
             this.colRefInvoice.Name = "colRefInvoice";
             this.colRefInvoice.ReadOnly = true;
+            this.colRefInvoice.Width = 150;
             // 
             // colStaff
             // 
             this.colStaff.FillWeight = 65F;
             this.colStaff.HeaderText = "Petugas";
+            this.colStaff.MinimumWidth = 8;
             this.colStaff.Name = "colStaff";
             this.colStaff.ReadOnly = true;
+            this.colStaff.Width = 150;
             // 
             // colNotes
             // 
             this.colNotes.FillWeight = 140F;
             this.colNotes.HeaderText = "Keterangan";
+            this.colNotes.MinimumWidth = 8;
             this.colNotes.Name = "colNotes";
             this.colNotes.ReadOnly = true;
+            this.colNotes.Width = 150;
+            // 
+            // panelSpacer2
+            // 
+            this.panelSpacer2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelSpacer2.Location = new System.Drawing.Point(20, 141);
+            this.panelSpacer2.Name = "panelSpacer2";
+            this.panelSpacer2.Size = new System.Drawing.Size(1040, 12);
+            this.panelSpacer2.TabIndex = 3;
+            // 
+            // panelToolbar
+            // 
+            this.panelToolbar.AutoSize = true;
+            this.panelToolbar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelToolbar.Controls.Add(this.tlpToolbar);
+            this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelToolbar.Location = new System.Drawing.Point(20, 85);
+            this.panelToolbar.Name = "panelToolbar";
+            this.panelToolbar.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
+            this.panelToolbar.Size = new System.Drawing.Size(1040, 56);
+            this.panelToolbar.TabIndex = 2;
+            this.panelToolbar.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
+            // 
+            // tlpToolbar
+            // 
+            this.tlpToolbar.AutoSize = true;
+            this.tlpToolbar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.tlpToolbar.ColumnCount = 2;
+            this.tlpToolbar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tlpToolbar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpToolbar.Controls.Add(this.flpActions, 0, 0);
+            this.tlpToolbar.Controls.Add(this.lblNote, 1, 0);
+            this.tlpToolbar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpToolbar.Location = new System.Drawing.Point(12, 10);
+            this.tlpToolbar.Name = "tlpToolbar";
+            this.tlpToolbar.RowCount = 1;
+            this.tlpToolbar.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpToolbar.Size = new System.Drawing.Size(1016, 36);
+            this.tlpToolbar.TabIndex = 0;
+            // 
+            // flpActions
+            // 
+            this.flpActions.AutoSize = true;
+            this.flpActions.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpActions.Controls.Add(this.btnRecordMovement);
+            this.flpActions.Controls.Add(this.btnRefresh);
+            this.flpActions.Location = new System.Drawing.Point(0, 0);
+            this.flpActions.Margin = new System.Windows.Forms.Padding(0);
+            this.flpActions.Name = "flpActions";
+            this.flpActions.Size = new System.Drawing.Size(216, 72);
+            this.flpActions.TabIndex = 0;
+            // 
+            // btnRecordMovement
+            // 
+            this.btnRecordMovement.Location = new System.Drawing.Point(0, 0);
+            this.btnRecordMovement.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnRecordMovement.Name = "btnRecordMovement";
+            this.btnRecordMovement.Size = new System.Drawing.Size(208, 36);
+            this.btnRecordMovement.TabIndex = 0;
+            this.btnRecordMovement.Text = "+ Catat Masuk / Koreksi";
+            this.btnRecordMovement.Click += new System.EventHandler(this.btnRecordMovement_Click);
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(0, 36);
+            this.btnRefresh.Margin = new System.Windows.Forms.Padding(0);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(100, 36);
+            this.btnRefresh.TabIndex = 1;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // 
+            // lblNote
+            // 
+            this.lblNote.AutoEllipsis = true;
+            this.lblNote.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblNote.Location = new System.Drawing.Point(228, 0);
+            this.lblNote.Margin = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.lblNote.Name = "lblNote";
+            this.lblNote.Size = new System.Drawing.Size(788, 72);
+            this.lblNote.TabIndex = 1;
+            this.lblNote.Text = "*Mutasi Keluar tercipta otomatis dari transaksi penjualan";
+            this.lblNote.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // panelSpacer1
+            // 
+            this.panelSpacer1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelSpacer1.Location = new System.Drawing.Point(20, 75);
+            this.panelSpacer1.Name = "panelSpacer1";
+            this.panelSpacer1.Size = new System.Drawing.Size(1040, 10);
+            this.panelSpacer1.TabIndex = 1;
+            // 
+            // panelFilter
+            // 
+            this.panelFilter.AutoSize = true;
+            this.panelFilter.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelFilter.Controls.Add(this.flpFilter);
+            this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelFilter.Location = new System.Drawing.Point(20, 16);
+            this.panelFilter.Name = "panelFilter";
+            this.panelFilter.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
+            this.panelFilter.Size = new System.Drawing.Size(1040, 59);
+            this.panelFilter.TabIndex = 0;
+            this.panelFilter.Paint += new System.Windows.Forms.PaintEventHandler(this.Card_Paint);
+            // 
+            // flpFilter
+            // 
+            this.flpFilter.AutoSize = true;
+            this.flpFilter.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpFilter.Controls.Add(this.lblProduct);
+            this.flpFilter.Controls.Add(this.cmbProduct);
+            this.flpFilter.Controls.Add(this.lblType);
+            this.flpFilter.Controls.Add(this.cmbType);
+            this.flpFilter.Controls.Add(this.lblPeriod);
+            this.flpFilter.Controls.Add(this.dtpFrom);
+            this.flpFilter.Controls.Add(this.lblTo);
+            this.flpFilter.Controls.Add(this.dtpTo);
+            this.flpFilter.Controls.Add(this.btnShow);
+            this.flpFilter.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpFilter.Location = new System.Drawing.Point(12, 10);
+            this.flpFilter.Name = "flpFilter";
+            this.flpFilter.Size = new System.Drawing.Size(1016, 39);
+            this.flpFilter.TabIndex = 0;
+            // 
+            // lblProduct
+            // 
+            this.lblProduct.AutoSize = true;
+            this.lblProduct.Location = new System.Drawing.Point(0, 7);
+            this.lblProduct.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
+            this.lblProduct.Name = "lblProduct";
+            this.lblProduct.Size = new System.Drawing.Size(73, 25);
+            this.lblProduct.TabIndex = 0;
+            this.lblProduct.Text = "Produk:";
+            // 
+            // cmbProduct
+            // 
+            this.cmbProduct.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbProduct.FormattingEnabled = true;
+            this.cmbProduct.Location = new System.Drawing.Point(79, 3);
+            this.cmbProduct.Margin = new System.Windows.Forms.Padding(0, 3, 14, 4);
+            this.cmbProduct.Name = "cmbProduct";
+            this.cmbProduct.Size = new System.Drawing.Size(220, 33);
+            this.cmbProduct.TabIndex = 1;
+            this.cmbProduct.SelectedIndexChanged += new System.EventHandler(this.cmbProduct_SelectedIndexChanged);
+            // 
+            // lblType
+            // 
+            this.lblType.AutoSize = true;
+            this.lblType.Location = new System.Drawing.Point(313, 7);
+            this.lblType.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
+            this.lblType.Name = "lblType";
+            this.lblType.Size = new System.Drawing.Size(53, 25);
+            this.lblType.TabIndex = 2;
+            this.lblType.Text = "Jenis:";
+            // 
+            // cmbType
+            // 
+            this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbType.FormattingEnabled = true;
+            this.cmbType.Items.AddRange(new object[] {
+            "Semua",
+            "Masuk",
+            "Keluar",
+            "Koreksi"});
+            this.cmbType.Location = new System.Drawing.Point(372, 3);
+            this.cmbType.Margin = new System.Windows.Forms.Padding(0, 3, 14, 4);
+            this.cmbType.Name = "cmbType";
+            this.cmbType.Size = new System.Drawing.Size(114, 33);
+            this.cmbType.TabIndex = 3;
+            this.cmbType.SelectedIndexChanged += new System.EventHandler(this.cmbType_SelectedIndexChanged);
+            // 
+            // lblPeriod
+            // 
+            this.lblPeriod.AutoSize = true;
+            this.lblPeriod.Location = new System.Drawing.Point(500, 7);
+            this.lblPeriod.Margin = new System.Windows.Forms.Padding(0, 7, 6, 4);
+            this.lblPeriod.Name = "lblPeriod";
+            this.lblPeriod.Size = new System.Drawing.Size(75, 25);
+            this.lblPeriod.TabIndex = 4;
+            this.lblPeriod.Text = "Periode:";
+            // 
+            // dtpFrom
+            // 
+            this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpFrom.Location = new System.Drawing.Point(581, 4);
+            this.dtpFrom.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
+            this.dtpFrom.Name = "dtpFrom";
+            this.dtpFrom.Size = new System.Drawing.Size(124, 31);
+            this.dtpFrom.TabIndex = 5;
+            // 
+            // lblTo
+            // 
+            this.lblTo.AutoSize = true;
+            this.lblTo.Location = new System.Drawing.Point(713, 7);
+            this.lblTo.Margin = new System.Windows.Forms.Padding(0, 7, 8, 4);
+            this.lblTo.Name = "lblTo";
+            this.lblTo.Size = new System.Drawing.Size(38, 25);
+            this.lblTo.TabIndex = 6;
+            this.lblTo.Text = "s/d";
+            // 
+            // dtpTo
+            // 
+            this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpTo.Location = new System.Drawing.Point(759, 4);
+            this.dtpTo.Margin = new System.Windows.Forms.Padding(0, 4, 14, 4);
+            this.dtpTo.Name = "dtpTo";
+            this.dtpTo.Size = new System.Drawing.Size(124, 31);
+            this.dtpTo.TabIndex = 7;
+            // 
+            // btnShow
+            // 
+            this.btnShow.Location = new System.Drawing.Point(897, 0);
+            this.btnShow.Margin = new System.Windows.Forms.Padding(0);
+            this.btnShow.Name = "btnShow";
+            this.btnShow.Size = new System.Drawing.Size(110, 34);
+            this.btnShow.TabIndex = 8;
+            this.btnShow.Text = "Tampilkan";
+            this.btnShow.Click += new System.EventHandler(this.btnShow_Click);
             // 
             // panelStatusBar
             // 
@@ -463,7 +489,7 @@ namespace PointOfSales.Views.Inventory
             // 
             // FrmStockMovementList
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1080, 620);
             this.Controls.Add(this.panelBody);

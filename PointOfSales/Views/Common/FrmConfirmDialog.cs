@@ -37,14 +37,32 @@ namespace PointOfSales.Views.Common
             Theme.DrawTopBorder(sender, e);
         }
 
+        public static bool ShowConfirm(IWin32Window owner, string title, string message, string confirmText = "Ya, Lanjutkan")
+        {
+            using (FrmConfirmDialog dialog = new FrmConfirmDialog())
+            {
+                dialog.SetContent(title, message, confirmText);
+                return dialog.ShowDialog(owner) == DialogResult.Yes;
+            }
+        }
+
+        private void SetContent(string title, string message, string confirmText)
+        {
+            lblTitle.Text = title;
+            lblMessage.Text = message;
+            btnConfirm.Text = confirmText;
+        }
+
         private void btnConfirm_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika konfirmasi aksi (misal: set DialogResult.Yes dan tutup dialog)
+            this.DialogResult = DialogResult.Yes;
+            this.Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika batal aksi (misal: set DialogResult.Cancel dan tutup dialog)
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

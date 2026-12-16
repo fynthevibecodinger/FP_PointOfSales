@@ -1,11 +1,18 @@
 using System;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace PointOfSales.UI
 {
     public static class Theme
     {
+        private static readonly CultureInfo IndonesianCulture = new CultureInfo("id-ID");
+
+        public static string FormatRupiah(decimal amount)
+        {
+            return string.Format(IndonesianCulture, "Rp {0:N0}", amount);
+        }
         // Palet warna Modern Minimalis (Light / Biru-Putih)
         public static readonly Color Primary = Color.FromArgb(37, 99, 235);         // #2563EB
         public static readonly Color PrimaryDark = Color.FromArgb(29, 78, 216);     // #1D4ED8

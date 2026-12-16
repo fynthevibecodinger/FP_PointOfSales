@@ -21,6 +21,9 @@ namespace PointOfSales.Views.Main
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.panelNavMenu = new System.Windows.Forms.Panel();
             this.panelNavIndicator = new System.Windows.Forms.Panel();
+            this.btnNavUsers = new System.Windows.Forms.Button();
+            this.btnNavStok = new System.Windows.Forms.Button();
+            this.btnNavKategori = new System.Windows.Forms.Button();
             this.btnNavRiwayat = new System.Windows.Forms.Button();
             this.btnNavProduk = new System.Windows.Forms.Button();
             this.btnNavKasir = new System.Windows.Forms.Button();
@@ -57,13 +60,16 @@ namespace PointOfSales.Views.Main
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelSidebar.Location = new System.Drawing.Point(0, 0);
             this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(244, 564);
+            this.panelSidebar.Size = new System.Drawing.Size(244, 680);
             this.panelSidebar.TabIndex = 0;
             this.panelSidebar.Paint += new System.Windows.Forms.PaintEventHandler(this.panelSidebar_Paint);
             // 
             // panelNavMenu
             // 
             this.panelNavMenu.Controls.Add(this.panelNavIndicator);
+            this.panelNavMenu.Controls.Add(this.btnNavUsers);
+            this.panelNavMenu.Controls.Add(this.btnNavStok);
+            this.panelNavMenu.Controls.Add(this.btnNavKategori);
             this.panelNavMenu.Controls.Add(this.btnNavRiwayat);
             this.panelNavMenu.Controls.Add(this.btnNavProduk);
             this.panelNavMenu.Controls.Add(this.btnNavKasir);
@@ -72,7 +78,7 @@ namespace PointOfSales.Views.Main
             this.panelNavMenu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelNavMenu.Location = new System.Drawing.Point(0, 74);
             this.panelNavMenu.Name = "panelNavMenu";
-            this.panelNavMenu.Size = new System.Drawing.Size(244, 378);
+            this.panelNavMenu.Size = new System.Drawing.Size(244, 494);
             this.panelNavMenu.TabIndex = 2;
             // 
             // panelNavIndicator
@@ -80,8 +86,56 @@ namespace PointOfSales.Views.Main
             this.panelNavIndicator.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.panelNavIndicator.Location = new System.Drawing.Point(12, 48);
             this.panelNavIndicator.Name = "panelNavIndicator";
-            this.panelNavIndicator.Size = new System.Drawing.Size(4, 44);
+            this.panelNavIndicator.Size = new System.Drawing.Size(4, 42);
             this.panelNavIndicator.TabIndex = 5;
+            // 
+            // btnNavUsers
+            // 
+            this.btnNavUsers.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNavUsers.FlatAppearance.BorderSize = 0;
+            this.btnNavUsers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNavUsers.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btnNavUsers.Location = new System.Drawing.Point(12, 329);
+            this.btnNavUsers.Name = "btnNavUsers";
+            this.btnNavUsers.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnNavUsers.Size = new System.Drawing.Size(218, 42);
+            this.btnNavUsers.TabIndex = 8;
+            this.btnNavUsers.Text = "Kelola Pengguna";
+            this.btnNavUsers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNavUsers.UseVisualStyleBackColor = true;
+            this.btnNavUsers.Click += new System.EventHandler(this.btnNavUsers_Click);
+            // 
+            // btnNavStok
+            // 
+            this.btnNavStok.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNavStok.FlatAppearance.BorderSize = 0;
+            this.btnNavStok.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNavStok.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btnNavStok.Location = new System.Drawing.Point(12, 235);
+            this.btnNavStok.Name = "btnNavStok";
+            this.btnNavStok.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnNavStok.Size = new System.Drawing.Size(218, 42);
+            this.btnNavStok.TabIndex = 7;
+            this.btnNavStok.Text = "Kartu Stok";
+            this.btnNavStok.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNavStok.UseVisualStyleBackColor = true;
+            this.btnNavStok.Click += new System.EventHandler(this.btnNavStok_Click);
+            // 
+            // btnNavKategori
+            // 
+            this.btnNavKategori.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNavKategori.FlatAppearance.BorderSize = 0;
+            this.btnNavKategori.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNavKategori.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btnNavKategori.Location = new System.Drawing.Point(12, 188);
+            this.btnNavKategori.Name = "btnNavKategori";
+            this.btnNavKategori.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnNavKategori.Size = new System.Drawing.Size(218, 42);
+            this.btnNavKategori.TabIndex = 6;
+            this.btnNavKategori.Text = "Kategori Produk";
+            this.btnNavKategori.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNavKategori.UseVisualStyleBackColor = true;
+            this.btnNavKategori.Click += new System.EventHandler(this.btnNavKategori_Click);
             // 
             // btnNavRiwayat
             // 
@@ -89,10 +143,10 @@ namespace PointOfSales.Views.Main
             this.btnNavRiwayat.FlatAppearance.BorderSize = 0;
             this.btnNavRiwayat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNavRiwayat.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.btnNavRiwayat.Location = new System.Drawing.Point(12, 204);
+            this.btnNavRiwayat.Location = new System.Drawing.Point(12, 282);
             this.btnNavRiwayat.Name = "btnNavRiwayat";
             this.btnNavRiwayat.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnNavRiwayat.Size = new System.Drawing.Size(218, 44);
+            this.btnNavRiwayat.Size = new System.Drawing.Size(218, 42);
             this.btnNavRiwayat.TabIndex = 4;
             this.btnNavRiwayat.Text = "Riwayat Transaksi";
             this.btnNavRiwayat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -105,10 +159,10 @@ namespace PointOfSales.Views.Main
             this.btnNavProduk.FlatAppearance.BorderSize = 0;
             this.btnNavProduk.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNavProduk.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.btnNavProduk.Location = new System.Drawing.Point(12, 152);
+            this.btnNavProduk.Location = new System.Drawing.Point(12, 141);
             this.btnNavProduk.Name = "btnNavProduk";
             this.btnNavProduk.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnNavProduk.Size = new System.Drawing.Size(218, 44);
+            this.btnNavProduk.Size = new System.Drawing.Size(218, 42);
             this.btnNavProduk.TabIndex = 3;
             this.btnNavProduk.Text = "Data Produk";
             this.btnNavProduk.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -121,10 +175,10 @@ namespace PointOfSales.Views.Main
             this.btnNavKasir.FlatAppearance.BorderSize = 0;
             this.btnNavKasir.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNavKasir.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.btnNavKasir.Location = new System.Drawing.Point(12, 100);
+            this.btnNavKasir.Location = new System.Drawing.Point(12, 94);
             this.btnNavKasir.Name = "btnNavKasir";
             this.btnNavKasir.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnNavKasir.Size = new System.Drawing.Size(218, 44);
+            this.btnNavKasir.Size = new System.Drawing.Size(218, 42);
             this.btnNavKasir.TabIndex = 2;
             this.btnNavKasir.Text = "Kasir / Transaksi";
             this.btnNavKasir.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -137,10 +191,10 @@ namespace PointOfSales.Views.Main
             this.btnNavDashboard.FlatAppearance.BorderSize = 0;
             this.btnNavDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNavDashboard.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.btnNavDashboard.Location = new System.Drawing.Point(12, 48);
+            this.btnNavDashboard.Location = new System.Drawing.Point(12, 47);
             this.btnNavDashboard.Name = "btnNavDashboard";
             this.btnNavDashboard.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnNavDashboard.Size = new System.Drawing.Size(218, 44);
+            this.btnNavDashboard.Size = new System.Drawing.Size(218, 42);
             this.btnNavDashboard.TabIndex = 1;
             this.btnNavDashboard.Text = "Dashboard";
             this.btnNavDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -164,7 +218,7 @@ namespace PointOfSales.Views.Main
             this.panelSidebarFooter.Controls.Add(this.lblUserRole);
             this.panelSidebarFooter.Controls.Add(this.lblUserName);
             this.panelSidebarFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelSidebarFooter.Location = new System.Drawing.Point(0, 452);
+            this.panelSidebarFooter.Location = new System.Drawing.Point(0, 568);
             this.panelSidebarFooter.Name = "panelSidebarFooter";
             this.panelSidebarFooter.Size = new System.Drawing.Size(244, 112);
             this.panelSidebarFooter.TabIndex = 1;
@@ -245,7 +299,7 @@ namespace PointOfSales.Views.Main
             this.panelTopBar.Location = new System.Drawing.Point(244, 0);
             this.panelTopBar.Name = "panelTopBar";
             this.panelTopBar.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-            this.panelTopBar.Size = new System.Drawing.Size(754, 74);
+            this.panelTopBar.Size = new System.Drawing.Size(936, 74);
             this.panelTopBar.TabIndex = 1;
             this.panelTopBar.Paint += new System.Windows.Forms.PaintEventHandler(this.panelTopBar_Paint);
             // 
@@ -256,10 +310,10 @@ namespace PointOfSales.Views.Main
             this.flpTopBarRight.Controls.Add(this.lblDateTime);
             this.flpTopBarRight.Dock = System.Windows.Forms.DockStyle.Right;
             this.flpTopBarRight.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpTopBarRight.Location = new System.Drawing.Point(254, 0);
+            this.flpTopBarRight.Location = new System.Drawing.Point(409, 0);
             this.flpTopBarRight.Name = "flpTopBarRight";
             this.flpTopBarRight.Padding = new System.Windows.Forms.Padding(0, 19, 0, 0);
-            this.flpTopBarRight.Size = new System.Drawing.Size(480, 74);
+            this.flpTopBarRight.Size = new System.Drawing.Size(507, 74);
             this.flpTopBarRight.TabIndex = 1;
             this.flpTopBarRight.WrapContents = false;
             // 
@@ -267,11 +321,11 @@ namespace PointOfSales.Views.Main
             // 
             this.lblUserBadge.AutoSize = true;
             this.lblUserBadge.Font = new System.Drawing.Font("Segoe UI Semibold", 8.75F, System.Drawing.FontStyle.Bold);
-            this.lblUserBadge.Location = new System.Drawing.Point(264, 19);
+            this.lblUserBadge.Location = new System.Drawing.Point(287, 19);
             this.lblUserBadge.Margin = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.lblUserBadge.Name = "lblUserBadge";
             this.lblUserBadge.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.lblUserBadge.Size = new System.Drawing.Size(216, 35);
+            this.lblUserBadge.Size = new System.Drawing.Size(220, 35);
             this.lblUserBadge.TabIndex = 2;
             this.lblUserBadge.Text = "Administrator (Admin)";
             this.lblUserBadge.UseMnemonic = false;
@@ -284,7 +338,7 @@ namespace PointOfSales.Views.Main
             this.lblDateTime.Location = new System.Drawing.Point(0, 24);
             this.lblDateTime.Margin = new System.Windows.Forms.Padding(0, 5, 0, 0);
             this.lblDateTime.Name = "lblDateTime";
-            this.lblDateTime.Size = new System.Drawing.Size(252, 25);
+            this.lblDateTime.Size = new System.Drawing.Size(275, 25);
             this.lblDateTime.TabIndex = 1;
             this.lblDateTime.Text = "Kamis, 10 Des 2026 â€¢ 12:00:00";
             // 
@@ -296,7 +350,7 @@ namespace PointOfSales.Views.Main
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblPageTitle.Location = new System.Drawing.Point(20, 0);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(283, 74);
+            this.lblPageTitle.Size = new System.Drawing.Size(283, 37);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "Dashboard Ringkasan";
             this.lblPageTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -310,7 +364,7 @@ namespace PointOfSales.Views.Main
             this.panelContent.Location = new System.Drawing.Point(244, 74);
             this.panelContent.Name = "panelContent";
             this.panelContent.Padding = new System.Windows.Forms.Padding(20);
-            this.panelContent.Size = new System.Drawing.Size(754, 490);
+            this.panelContent.Size = new System.Drawing.Size(936, 606);
             this.panelContent.TabIndex = 2;
             // 
             // timerClock
@@ -322,11 +376,11 @@ namespace PointOfSales.Views.Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(998, 564);
+            this.ClientSize = new System.Drawing.Size(1180, 680);
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.panelTopBar);
             this.Controls.Add(this.panelSidebar);
-            this.MinimumSize = new System.Drawing.Size(1020, 620);
+            this.MinimumSize = new System.Drawing.Size(1060, 640);
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "KASIRKU POS - Aplikasi Point of Sales Minimarket";
@@ -362,6 +416,9 @@ namespace PointOfSales.Views.Main
         private System.Windows.Forms.Button btnNavKasir;
         private System.Windows.Forms.Button btnNavProduk;
         private System.Windows.Forms.Button btnNavRiwayat;
+        private System.Windows.Forms.Button btnNavKategori;
+        private System.Windows.Forms.Button btnNavStok;
+        private System.Windows.Forms.Button btnNavUsers;
         private System.Windows.Forms.Panel panelNavIndicator;
         private System.Windows.Forms.Panel panelTopBar;
         private System.Windows.Forms.FlowLayoutPanel flpTopBarRight;

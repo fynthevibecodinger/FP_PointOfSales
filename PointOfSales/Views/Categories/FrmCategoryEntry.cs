@@ -1,15 +1,37 @@
 using System;
 using System.Windows.Forms;
+using PointOfSales.Controllers;
+using PointOfSales.Models.Entity;
 using PointOfSales.UI;
+using PointOfSales.Views.Common;
 
 namespace PointOfSales.Views.Categories
 {
     public partial class FrmCategoryEntry : Form
     {
-        public FrmCategoryEntry()
+        private readonly CategoryController _controller = new CategoryController();
+        private readonly Category _category;
+
+        public FrmCategoryEntry() : this(null)
+        {
+        }
+
+        public FrmCategoryEntry(Category category)
         {
             InitializeComponent();
             ApplyTheme();
+            _category = category ?? new Category();
+
+            if (_category.Id > 0)
+            {
+                lblHeaderTitle.Text = "Ubah Kategori";
+                txtName.Text = _category.Name;
+                txtDescription.Text = _category.Description;
+            }
+            else
+            {
+                lblHeaderTitle.Text = "Tambah Kategori Baru";
+            }
         }
 
         private void ApplyTheme()
@@ -43,12 +65,23 @@ namespace PointOfSales.Views.Categories
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika validasi dan simpan data kategori
+            _category.Name = txtName.Text.Trim();
+            _category.Description = txtDescription.Text.Trim();
+
+            if (!_controller.Save(_category, out string error))
+            {
+                FrmNotification.ShowWarning(this, "Validasi Kategori", error);
+                return;
+            }
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // TODO: Tambahkan logika batal / tutup form
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

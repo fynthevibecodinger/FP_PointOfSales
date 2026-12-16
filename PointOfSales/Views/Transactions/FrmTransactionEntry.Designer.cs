@@ -31,6 +31,9 @@ namespace PointOfSales.Views.Transactions
             this.colQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSubtotalItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.flpCartActions = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblScan = new System.Windows.Forms.Label();
+            this.txtScanBarcode = new System.Windows.Forms.TextBox();
+            this.btnScanAdd = new System.Windows.Forms.Button();
             this.btnAddItem = new System.Windows.Forms.Button();
             this.btnEditQty = new System.Windows.Forms.Button();
             this.btnRemoveItem = new System.Windows.Forms.Button();
@@ -176,6 +179,9 @@ namespace PointOfSales.Views.Transactions
             // 
             this.flpCartActions.AutoSize = true;
             this.flpCartActions.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpCartActions.Controls.Add(this.lblScan);
+            this.flpCartActions.Controls.Add(this.txtScanBarcode);
+            this.flpCartActions.Controls.Add(this.btnScanAdd);
             this.flpCartActions.Controls.Add(this.btnAddItem);
             this.flpCartActions.Controls.Add(this.btnEditQty);
             this.flpCartActions.Controls.Add(this.btnRemoveItem);
@@ -185,6 +191,37 @@ namespace PointOfSales.Views.Transactions
             this.flpCartActions.Padding = new System.Windows.Forms.Padding(0, 4, 0, 10);
             this.flpCartActions.Size = new System.Drawing.Size(908, 48);
             this.flpCartActions.TabIndex = 1;
+            // 
+            // lblScan
+            // 
+            this.lblScan.AutoSize = true;
+            this.lblScan.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.lblScan.Location = new System.Drawing.Point(0, 7);
+            this.lblScan.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.lblScan.Name = "lblScan";
+            this.lblScan.Size = new System.Drawing.Size(96, 20);
+            this.lblScan.TabIndex = 0;
+            this.lblScan.Text = "Scan Barcode:";
+            // 
+            // txtScanBarcode
+            // 
+            this.txtScanBarcode.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtScanBarcode.Location = new System.Drawing.Point(102, 3);
+            this.txtScanBarcode.Margin = new System.Windows.Forms.Padding(0, 3, 6, 0);
+            this.txtScanBarcode.Name = "txtScanBarcode";
+            this.txtScanBarcode.Size = new System.Drawing.Size(210, 29);
+            this.txtScanBarcode.TabIndex = 1;
+            this.txtScanBarcode.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtScanBarcode_KeyDown);
+            // 
+            // btnScanAdd
+            // 
+            this.btnScanAdd.Location = new System.Drawing.Point(318, 0);
+            this.btnScanAdd.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.btnScanAdd.Name = "btnScanAdd";
+            this.btnScanAdd.Size = new System.Drawing.Size(112, 34);
+            this.btnScanAdd.TabIndex = 2;
+            this.btnScanAdd.Text = "Scan / Cari";
+            this.btnScanAdd.Click += new System.EventHandler(this.btnScanAdd_Click);
             // 
             // btnAddItem
             // 
@@ -566,6 +603,7 @@ namespace PointOfSales.Views.Transactions
             this.panelCartCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCartItems)).EndInit();
             this.flpCartActions.ResumeLayout(false);
+            this.flpCartActions.PerformLayout();
             this.tlpBottom.ResumeLayout(false);
             this.panelPaymentCard.ResumeLayout(false);
             this.panelPaymentCard.PerformLayout();
@@ -591,6 +629,9 @@ namespace PointOfSales.Views.Transactions
         private System.Windows.Forms.Panel panelCartCard;
         private System.Windows.Forms.Label lblCartTitle;
         private System.Windows.Forms.FlowLayoutPanel flpCartActions;
+        private System.Windows.Forms.Label lblScan;
+        private System.Windows.Forms.TextBox txtScanBarcode;
+        private System.Windows.Forms.Button btnScanAdd;
         private System.Windows.Forms.Button btnAddItem;
         private System.Windows.Forms.Button btnEditQty;
         private System.Windows.Forms.Button btnRemoveItem;
